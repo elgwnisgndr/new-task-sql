@@ -1,0 +1,35 @@
+CREATE DATABASE StudentsDB;
+USE StudentsDB;
+CREATE TABLE Students (
+    StudentID INT AUTO_INCREMENT PRIMARY KEY,
+    FullName VARCHAR(100),
+    Age INT,
+    Major VARCHAR(100),
+    CONSTRAINT chk_age CHECK (Age > 18) -- Yaş 18-dən yuxarı olmalıdır
+);
+CREATE TABLE Courses (
+    CourseID INT AUTO_INCREMENT PRIMARY KEY,
+    CourseName VARCHAR(100),
+    Credits INT DEFAULT 3
+);
+ALTER TABLE Students 
+ADD Email VARCHAR(150);
+DROP TABLE Courses;
+TRUNCATE TABLE Students;
+INSERT INTO Students (FullName, Age, Major, Email) VALUES 
+('Ali Aliyev', 19, 'Computer Science', 'ali@example.com'),
+('Leyla Mammadova', 22, 'Mathematics', 'leyla@example.com'),
+('Vusal Karimov', 25, 'Computer Science', 'vusal@example.com'),
+('Nigar Quliyeva', 20, 'Biology', 'nigar@example.com'),
+('Samir Hasanov', 19, 'Physics', 'samir@example.com');
+UPDATE Students 
+SET Age = Age + 1 
+WHERE Major = 'Computer Science';
+DELETE FROM Students 
+WHERE Age < 20;
+SELECT FullName, Major 
+FROM Students;
+SELECT * FROM Students 
+WHERE FullName LIKE '%a%';
+SELECT * FROM Students 
+WHERE Age BETWEEN 20 AND 25;
